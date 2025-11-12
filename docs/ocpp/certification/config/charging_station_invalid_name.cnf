@@ -1,0 +1,17 @@
+# Certificate used for the Charging Station TLS connection to identify the Charging Stations to the CSMS
+
+[req]
+prompt 					= no
+distinguished_name		= charging_station_dn
+
+[charging_station_dn]
+commonName				= ${ENV::CS_SERIAL}
+domainComponent			= ${ENV::CERT_ALGORITHM}
+organizationalUnitName	= ${ENV::CERT_ORG_UNIT}
+organizationName		= ${ENV::CERT_ORG}
+countryName				= ${ENV::CERT_COUNTRY}
+
+[ext]
+basicConstraints		= critical,CA:false
+keyUsage				= critical,digitalSignature
+subjectKeyIdentifier	= hash

@@ -1,0 +1,17 @@
+# certificate used for the OCTT SSL listener and to identify the CSMS to the Charging Stations
+
+[req]
+prompt 					= no
+distinguished_name		= csms_dn
+
+[csms_dn]
+commonName				= ${ENV::CSMS_HOST}
+domainComponent			= ${ENV::CERT_ALGORITHM}
+organizationalUnitName	= ${ENV::CERT_ORG_UNIT}
+organizationName		= ${ENV::CERT_ORG}
+countryName				= ${ENV::CERT_COUNTRY}
+
+[ext]
+basicConstraints		= critical,CA:false
+keyUsage				= critical,digitalSignature${ENV::EXTRA_KEY_USAGES}
+subjectKeyIdentifier	= hash

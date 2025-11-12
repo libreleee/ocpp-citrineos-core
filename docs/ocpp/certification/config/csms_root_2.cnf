@@ -1,0 +1,17 @@
+# OCTT Root CA used to sign OCTT CSMS and Charging Station certificates
+
+[req]
+prompt 				= no
+distinguished_name		= rootca_dn
+
+[rootca_dn]
+commonName			= ${ENV::CERT_ROOT_CA2}
+domainComponent			= ${ENV::CERT_ALGORITHM}
+organizationalUnitName		= ${ENV::CERT_ORG_UNIT}
+organizationName		= ${ENV::CERT_ORG}
+countryName			= ${ENV::CERT_COUNTRY}
+
+[ext]
+basicConstraints		= critical,CA:true
+keyUsage			= critical,keyCertSign,cRLSign
+subjectKeyIdentifier		= hash

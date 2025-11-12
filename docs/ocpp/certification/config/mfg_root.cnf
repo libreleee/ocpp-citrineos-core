@@ -1,0 +1,17 @@
+# OCTT Certificate used to sign firmware updates
+
+[req]
+prompt 					= no
+distinguished_name		= mfg_root_dn
+
+[mfg_root_dn]
+commonName				= OCTT Manufacturer Root CA
+domainComponent			= ${ENV::CERT_ALGORITHM}
+organizationalUnitName	= ${ENV::CERT_ORG_UNIT}
+organizationName		= ${ENV::CERT_ORG}
+countryName				= ${ENV::CERT_COUNTRY}
+
+[ext]
+basicConstraints		= critical,CA:true
+keyUsage				= critical,keyCertSign,cRLSign
+subjectKeyIdentifier	= hash
